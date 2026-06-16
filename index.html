@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komp-texnologiya | Premium Tech Store</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* === Переменные и Глобальные стили === */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #121212;
+            --primary: #00f2ff; /* Неоновый голубой */
+            --secondary: #7000ff; /* Неоновый фиолетовый */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 20px rgba(0, 242, 255, 0.3);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            /* Фоновая сетка для техно-эффекта */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(112, 0, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 242, 255, 0.08), transparent 25%);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* === Компоненты === */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            color: #fff;
+            box-shadow: var(--glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* === Header (Glassmorphism) === */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-btn {
+            position: relative;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* === Hero Section === */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background: url('https://picsum.photos/seed/cyberpunk/1200/1000') no-repeat center center/cover;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0));
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1), rgba(0,0,0,0));
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* === Categories === */
+        .categories {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+        }
+
+        .cat-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .cat-card:hover i {
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        .cat-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* === Products (Realistic Cards) === */
+        .products {
+            padding: 50px 0 100px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            group: 'hover';
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 242, 255, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .img-wrapper {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .product-card:hover .product-overlay {
+            bottom: 15px;
+        }
+
+        .quick-view-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        .category-tag {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .add-btn {
+            background: var(--glass);
+            color: var(--text-main);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        /* === Stats Section === */
+        .stats {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://picsum.photos/seed/motherboard/1920/600') fixed center/cover;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #fff;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* === Footer === */
+        footer {
+            background: #020202;
+            border-top: 1px solid var(--border);
+            padding: 80px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 20px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .newsletter input {
+            padding: 12px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 5px;
+            width: 100%;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* === Responsive === */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .hero-bg { width: 100%; opacity: 0.3; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #000;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+                border-bottom: 1px solid var(--border);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); /* Скрыто */
+                transition: 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .mobile-toggle { display: block; }
+            
+            .hero { padding-top: 120px; text-align: center; height: auto; padding-bottom: 50px; }
+            .hero-content { margin: 0 auto; }
+            .hero-bg { display: none; } /* Убираем картинку на моб для читаемости */
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">KOMP<span style="color: var(--primary)">TECH</span></a>
+            
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#about">О компании</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">2</span>
+                </a>
+                <a href="#" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.8rem;">Войти</a>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">Новая коллекция 2024</span>
+                <h1>Будущее<br>Игр <span>Начинается Здесь</span></h1>
+                <p>Погрузись в виртуальную реальность с нашей элитной техникой. Максимальная производительность, бескомпромиссный дизайн и абсолютная свобода.</p>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <a href="#catalog" class="btn btn-primary">
+                        Перейти в каталог <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline">
+                        <i class="fa-solid fa-play"></i> Смотреть видео
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Категории</h2>
+                    <p>Выберите направление вашего совершенства</p>
+                </div>
+                <a href="#" class="btn btn-outline" style="padding: 8px 20px;">Все категории</a>
+            </div>
+            
+            <div class="cat-grid">
+                <div class="cat-card">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>Ноутбуки</h3>
+                    <p style="font-size: 0.9rem; color: #666;">Игровые и рабочие станции</p>
+                </div>
+                <div class="cat-card">
+                    <i class="fa-solid fa-desktop"></i>
+                    <h3>Компьютеры</h3>
+                    <p style="font-size: 0.9rem; color: #666;">Готовые сборки и ПК под ключ</p>
+                </div>
+                <div class="cat-card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>Комплектующие</h3>
+                    <p style="font-size: 0.9rem; color: #666;">Процессоры, Видеокарты, SSD</p>
+                </div>
+                <div class="cat-card">
+                    <i class="fa-solid fa-vr-cardboard"></i>
+                    <h3>Периферия</h3>
+                    <p style="font-size: 0.9rem; color: #666;">Клавиатуры, мыши, гарнитуры</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase (Realistic) -->
+    <section id="catalog" class="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Хиты продаж</h2>
+                    <p>Топовое оборудование, проверенное геймерами</p>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="product-badge">HIT</span>
+                    <div class="img-wrapper">
+                        <img src="https://picsum.photos/seed/gamingpc/400/400" alt="Gaming PC">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="category-tag">Системный блок</span>
+                        <h3 class="product-title">CyberStorm Xtreme RTX 4090</h3>
+                        <div class="product-bottom">
+                            <span class="price">425 000 ₽</span>
+                            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="img-wrapper">
+                        <img src="https://picsum.photos/seed/mechanical/400/400" alt="Keyboard">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="category-tag">Клавиатуры</span>
+                        <h3 class="product-title">MechMaster RGB Pro Wireless</h3>
+                        <div class="product-bottom">
+                            <span class="price">12 500 ₽</span>
+                            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <span class="product-badge" style="background: var(--primary); color: #000;">NEW</span>
+                    <div class="img-wrapper">
+                        <img src="https://picsum.photos/seed/monitor1/400/400" alt="Monitor">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="category-tag">Мониторы</span>
+                        <h3 class="product-title">UltraView 32" 4K 240Hz OLED</h3>
+                        <div class="product-bottom">
+                            <span class="price">89 900 ₽</span>
+                            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="img-wrapper">
+                        <img src="https://picsum.photos/seed/headset/400/400" alt="Headset">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="category-tag">Аудио</span>
+                        <h3 class="product-title">SonicBoom 7.1 Surround</h3>
+                        <div class="product-bottom">
+                            <span class="price">8 200 ₽</span>
+                            <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>15k+</h3>
+                    <p>Довольных клиентов</p>
+                </div>
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Брендов в наличии</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Техподдержка</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3 г.</h3>
+                    <p>Гарантия на сборки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">KOMP<span style="color: var(--primary)">TECH</span></a>
+                    <p>Мы создаем технологии будущего уже сегодня. Официальный дилер ведущих мировых производителей компьютерной техники.</p>
+                    <div class="social-links" style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="color: #fff; background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fa-brands fa-vk"></i></a>
+                        <a href="#" style="color: #fff; background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" style="color: #fff; background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Магазин</h4>
+                    <ul>
+                        <li><a href="#">Новинки</a></li>
+                        <li><a href="#">Скидки</a></li>
+                        <li><a href="#">Бренды</a></li>
+                        <li><a href="#">Сертификаты</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                        <li><a href="#">Возврат</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Будь в курсе</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">Подпишись на рассылку скидок и новостей.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Ваш Email">
+                        <button class="btn btn-primary" style="width: 100%; padding: 10px;">Подписаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Komp-texnologiya. Все права защищены. Design by AI.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Мобильное меню
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Применяем анимацию ко всем карточкам
+        document.querySelectorAll('.product-card, .cat-card, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
